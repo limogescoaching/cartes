@@ -1,6 +1,6 @@
 // Fonctionnement hors ligne : on garde les fichiers de l'application en cache.
 // Changer VERSION à chaque mise à jour pour forcer le rechargement.
-const VERSION = "v1";
+const VERSION = "v2";
 const FILES = ["./","index.html","style.css","app.js","config.js","manifest.webmanifest",
   "icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install", e => {
