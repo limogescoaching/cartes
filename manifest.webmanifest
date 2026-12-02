@@ -1,0 +1,16 @@
+{
+  "name": "Cartes de visite",
+  "short_name": "Cartes",
+  "description": "Annuaire de cartes de visite : scan, recherche par secteur, export vers Contacts",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f5f2",
+  "theme_color": "#1f4fd8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

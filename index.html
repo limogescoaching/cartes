@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartes de visite</title>
+<meta name="theme-color" content="#1f4fd8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cartes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📇 Mes cartes de visite</h1>
+  <input class="search" id="q" type="search" placeholder="Rechercher : plombier, nom, ville, rencontre…" autocomplete="off">
+  <div class="views"><button class="chip on" id="vgrid">🖼️ Cartes</button><button class="chip" id="vlist">☰ Liste</button><button class="chip" id="vexp">⬇️ Tout exporter</button></div>
+  <div class="note" id="expmsg" style="margin:6px 0 0"></div>
+  <div class="chips" id="chips"></div>
+  <div class="chips" id="sugg"></div>
+</header>
+<main id="list"></main>
+<button class="fab" id="add">＋ Scanner</button>
+<div id="layer"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
