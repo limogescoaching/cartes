@@ -609,7 +609,7 @@ function openEditor(existing){
         "secteur (le métier ou domaine en 1 à 3 mots, en français, au singulier, comme on le chercherait : « Plombier », « Électricien », « Agent immobilier », « Expert-comptable »…), "+
         "notes (autres infos utiles : horaires, spécialités, zone d’intervention, courte phrase). Mets une chaîne vide ou un tableau vide si une info est absente. N’invente rien.";
       var out={text:await askWorker(prompt,blobs)};
-      var m=String(out.text||"").match(/\{[\s\S]*\}/); if(!m) throw new Error("Réponse illisible");
+      var m=String(out.text||"").match(/\{[\s\S]*\}/); if(!m) throw new Error("Réponse illisible. Claude a répondu : "+(String(out.text||"").slice(0,200)||"(rien)"));
       var d=JSON.parse(m[0]);
       ["nom","entreprise","poste","email","site","adresse","secteur","notes"].forEach(function(k){ if(typeof d[k]==="string" && d[k].trim()){ f[k].value=d[k].trim(); } });
       if(Array.isArray(d.telephones) && d.telephones.length) f.telephones.value=d.telephones.map(String).join(" / ");
