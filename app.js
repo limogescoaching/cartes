@@ -609,8 +609,8 @@ function openEditor(existing){
         "secteur (le métier ou domaine en 1 à 3 mots, en français, au singulier, comme on le chercherait : « Plombier », « Électricien », « Agent immobilier », « Expert-comptable »…), "+
         "notes (autres infos utiles : horaires, spécialités, zone d’intervention, courte phrase). Mets une chaîne vide ou un tableau vide si une info est absente. N’invente rien.";
       var out={text:await askWorker(prompt,blobs)};
-      var m=String(out.text||"").match(/\{[\s\S]*\}/); if(!m) throw new Error("Réponse illisible. Claude a répondu : "+(String(out.text||"").slice(0,200)||"(rien)"));
-      var d=JSON.parse(m[0]);
+      var raw=String(out.text||""); var d=null; var m=raw.match(/\{[\s\S]*\}/); if(m){ try{ d=JSON.parse(m[0]); }catch(e){} }
+      if(!d){ d={}; ["nom","entreprise","poste","email","site","adresse","secteur","notes"].forEach(function(k){ var mm=raw.match(new RegExp('"'+k+'"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"')); if(mm) d[k]=mm[1]; }); var tm=raw.match(/"telephones"\s*:\s*\[([^\]]*)\]/); if(tm){ d.telephones=(tm[1].match(/"([^"]*)"/g)||[]).map(function(s){return s.slice(1,-1);}); } if(!d.nom && !d.entreprise && !d.email && !(d.telephones&&d.telephones.length)) throw new Error("Réponse illisible. Claude a répondu : "+(raw.slice(0,200)||"(rien)")); }
       ["nom","entreprise","poste","email","site","adresse","secteur","notes"].forEach(function(k){ if(typeof d[k]==="string" && d[k].trim()){ f[k].value=d[k].trim(); } });
       if(Array.isArray(d.telephones) && d.telephones.length) f.telephones.value=d.telephones.map(String).join(" / ");
       setMsg("Carte lue. Vérifie les champs puis enregistre.");
